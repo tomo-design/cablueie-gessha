@@ -5,109 +5,200 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>月謝のお支払い（見本）｜見本ピアノ教室</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#FBF8F3;--card:#FFFFFF;--ink:#2B2620;--ink2:#6B6157;--line:#E6DED3;--accent:#B5562F;--accent-ink:#FFFFFF;--soft:#F3ECE2}
-@media (prefers-color-scheme:dark){:root{--bg:#1D1A17;--card:#27231F;--ink:#F1EBE3;--ink2:#B9AFA4;--line:#3B352F;--accent:#E08A62;--accent-ink:#1D1A17;--soft:#302A25}}
+:root{
+  --bg:#FFFDFB; --surface:#FFFFFF; --ink:#1E1B2E; --ink2:#5B5670; --line:#ECE7F3;
+  --plum:#5B3FA0; --plum-deep:#3E2A75; --plum-soft:#F3EEFC; --rose:#F07C6A; --rose-ink:#FFFFFF; --gold:#E9B44C;
+  --hero-a:#EFE7FF; --hero-b:#FFE9E3;
+  --shadow:0 1px 2px rgba(30,27,46,.04),0 12px 32px rgba(62,42,117,.08);
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15121F; --surface:#1E1A2C; --ink:#F2EEFA; --ink2:#B8B1CC; --line:#2E2842;
+    --plum:#B9A2F2; --plum-deep:#D6C8FA; --plum-soft:#2A2340; --rose:#FF907F; --rose-ink:#1A1422; --gold:#F2C66A;
+    --hero-a:#2A2142; --hero-b:#3A2330; --shadow:none;
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;line-height:1.7}
-.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
-.mihon{background:var(--soft);border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink2);margin-bottom:18px}
-h1{font-size:24px;line-height:1.4;margin:6px 0 6px}
-h2{font-size:18px;margin:28px 0 10px}
-.lead{color:var(--ink2);margin:0 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
-.course{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.course b{font-size:16.5px}
-.price{font-size:20px;font-weight:700;white-space:nowrap}
-.price small{font-size:13px;font-weight:400;color:var(--ink2)}
-.course p{margin:4px 0 0;font-size:14px;color:var(--ink2);flex-basis:100%}
-.btn{display:block;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:not-allowed;opacity:.92}
-ul{padding-left:1.2em;margin:6px 0}
-li{margin:4px 0}
-dl{margin:0}
-dt{font-weight:700;margin-top:12px}
-dd{margin:2px 0 0;color:var(--ink2)}
-.law{font-size:13px;color:var(--ink2)}
-.law td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
-.law td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
-table{border-collapse:collapse;width:100%}
-/* チラシ（A4で印刷） */
-.flyer{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:22px 18px;margin-top:36px;text-align:center}
-.flyer h3{font-size:22px;margin:0 0 6px}
-.flyer .big{font-size:17px;margin:0 0 14px}
-.flyer ul{text-align:left;display:inline-block;margin:0 0 16px}
-.qr{width:150px;height:150px;margin:0 auto 8px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink2)}
-.foot{margin-top:28px;font-size:12.5px;color:var(--ink2);text-align:center}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700;line-height:1.35;margin:0}
+p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* 見本の札 */
+.mihon{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);font-size:12.5px;text-align:center;padding:7px 16px;line-height:1.5}
+.mihon b{color:var(--gold)}
+
+/* 表紙 */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--hero-a) 0%,var(--hero-b) 100%);padding:44px 0 0}
+.hero .wrap{position:relative;z-index:1}
+.school{display:inline-flex;align-items:center;gap:8px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--plum-deep);font-size:15px;letter-spacing:.04em}
+.school .note{width:26px;height:26px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow);font-size:14px}
+.hero h1{font-size:clamp(28px,7vw,40px);margin:18px 0 14px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(240,124,106,.35) 62%)}
+.hero .lead{color:var(--ink2);font-size:15.5px;max-width:30em}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
+.points li{background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow);color:var(--ink)}
+.points li::before{content:"✓";color:var(--plum);font-weight:700;margin-right:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--rose);color:var(--rose-ink);font-weight:700;font-size:16px;text-decoration:none;border:0;box-shadow:0 10px 24px rgba(240,124,106,.32);cursor:not-allowed}
+.cta small{font-weight:500;opacity:.85;font-size:12px}
+/* 鍵盤の帯 */
+.keys{display:block;width:100%;height:64px;margin-top:34px}
+
+/* 本文 */
+section{padding:40px 0 8px}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--plum);margin-bottom:6px}
+h2{font-size:22px;margin-bottom:18px}
+
+.courses{display:grid;gap:14px}
+@media (min-width:640px){.courses{grid-template-columns:1fr 1fr}}
+.course{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);display:grid;gap:10px;align-content:start}
+.course .tag{justify-self:start;font-size:12px;font-weight:700;color:var(--plum);background:var(--plum-soft);border-radius:999px;padding:2px 10px}
+.course h3{font-size:18px}
+.course .who{font-size:13.5px;color:var(--ink2)}
+.price{font-family:"Zen Maru Gothic",sans-serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.2}
+.price small{font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:500;color:var(--ink2);margin-left:4px}
+.course .btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:2px solid var(--plum);color:var(--plum);background:transparent;font-weight:700;font-size:15px;cursor:not-allowed}
+.sibling{margin-top:14px;display:flex;gap:14px;align-items:center;background:var(--plum-soft);border-radius:var(--r);padding:16px 18px}
+.sibling .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:20px}
+.sibling b{display:block;font-size:15.5px}
+.sibling span{font-size:13.5px;color:var(--ink2)}
+
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px;font-size:14.5px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block}
+.steps span{color:var(--ink2);font-size:13.5px}
+
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--plum);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 14px;color:var(--ink2);font-size:14px}
+
+/* チラシ */
+.flyer{margin:44px 0 10px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+.flyer-top{background:linear-gradient(135deg,var(--plum) 0%,var(--plum-deep) 100%);color:#fff;padding:26px 22px 22px;text-align:center}
+.flyer-top .lbl{font-size:12px;letter-spacing:.18em;opacity:.8}
+.flyer-top h3{font-size:24px;margin:8px 0 6px;color:#fff}
+.flyer-top p{font-size:14px;opacity:.9}
+.flyer-body{display:grid;gap:18px;padding:22px;align-items:center}
+@media (min-width:560px){.flyer-body{grid-template-columns:1fr auto}}
+.flyer-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.flyer-body li::before{content:"♪";color:var(--rose);font-weight:700;margin-right:8px}
+.qr{width:140px;height:140px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--ink2);justify-self:center;background:var(--plum-soft)}
+.flyer-note{font-size:12.5px;color:var(--ink2);text-align:center;padding:0 22px 20px}
+
+footer{padding:30px 0 44px;text-align:center;font-size:12.5px;color:var(--ink2);display:grid;gap:6px}
+footer a{color:var(--plum)}
+
 @media print{
-  :root{--bg:#fff;--card:#fff;--ink:#000;--ink2:#333;--line:#999;--accent:#000;--soft:#fff}
-  .page{display:none}
-  .flyer{border-width:3px;margin:0;page-break-inside:avoid}
-  .flyer h3{font-size:30px}.flyer .big{font-size:20px}.qr{width:220px;height:220px}
+  .mihon,.hero,section,footer{display:none}
+  body,html{background:#fff;color:#000}
+  .flyer{box-shadow:none;border:2px solid #000;margin:0}
+  .flyer-top{background:#fff;color:#000;border-bottom:2px solid #000}
+  .flyer-top h3{color:#000}
+  .qr{width:200px;height:200px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="page">
-  <p class="mihon">これは<b>見本</b>です。教室の名前・金額・決まりはすべて例で、ボタンを押してもお支払いはできません。実際は、教室ごとに先生のStripeで作ります。</p>
+<p class="mihon">これは<b>見本</b>です。教室の名前・金額・決まりはすべて例で、ボタンを押してもお支払いはできません。</p>
 
-  <p style="margin:0;font-size:14px;color:var(--ink2)">見本ピアノ教室</p>
-  <h1>月謝は、カードで毎月自動のお支払いに</h1>
-  <p class="lead">月謝袋や振込の手間がなくなります。毎月決まった日に、登録したカードから自動でお支払いになります。</p>
+<header class="hero">
+  <div class="wrap">
+    <span class="school"><span class="note" aria-hidden="true">♪</span>見本ピアノ教室</span>
+    <h1>月謝は、<em>カードで毎月自動</em>に。</h1>
+    <p class="lead">月謝袋の用意も、振込の手間も、もういりません。登録したカードから、毎月決まった日に自動でお支払いになります。</p>
+    <ul class="points">
+      <li>月謝袋いらず</li><li>払い忘れなし</li><li>領収書はメールで</li>
+    </ul>
+    <a class="cta" aria-disabled="true">カードで申し込む <small>（見本）</small></a>
+  </div>
+  <svg class="keys" viewBox="0 0 700 64" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="700" height="64" fill="#FFFFFF"/>
+    <g fill="none" stroke="#E2DAEE" stroke-width="2"><path d="M50 0V64M100 0V64M150 0V64M200 0V64M250 0V64M300 0V64M350 0V64M400 0V64M450 0V64M500 0V64M550 0V64M600 0V64M650 0V64"/></g>
+    <g fill="#2B2440"><rect x="35" width="30" height="38" rx="3"/><rect x="85" width="30" height="38" rx="3"/><rect x="185" width="30" height="38" rx="3"/><rect x="235" width="30" height="38" rx="3"/><rect x="285" width="30" height="38" rx="3"/><rect x="385" width="30" height="38" rx="3"/><rect x="435" width="30" height="38" rx="3"/><rect x="535" width="30" height="38" rx="3"/><rect x="585" width="30" height="38" rx="3"/><rect x="635" width="30" height="38" rx="3"/></g>
+  </svg>
+</header>
 
-  <h2>コースと月謝</h2>
-  <div class="card"><div class="course"><b>子どもコース（30分×月3回）</b><span class="price">7,000円<small>／月（例）</small></span>
-    <p>年中さん〜小学生</p></div>
-    <button class="btn" type="button" disabled aria-disabled="true">カードで毎月払う（見本）</button></div>
-  <div class="card"><div class="course"><b>中高生・大人コース（45分×月3回）</b><span class="price">9,000円<small>／月（例）</small></span>
-    <p>中学生〜大人</p></div>
-    <button class="btn" type="button" disabled aria-disabled="true">カードで毎月払う（見本）</button></div>
-  <div class="card"><div class="course"><b>きょうだいで通う場合</b><span class="price">2人目から 1,000円引き<small>（例）</small></span>
-    <p>2人目のお申し込みのときに、先生がお値引きを設定します。</p></div></div>
+<main class="wrap">
+  <section aria-labelledby="c-h">
+    <span class="eyebrow">COURSE</span>
+    <h2 id="c-h">コースと月謝</h2>
+    <div class="courses">
+      <div class="course">
+        <span class="tag">年中さん〜小学生</span>
+        <h3>子どもコース</h3>
+        <p class="who">30分のレッスン × 月3回</p>
+        <p class="price">7,000円<small>／月（例）</small></p>
+        <span class="btn" aria-disabled="true">このコースで申し込む（見本）</span>
+      </div>
+      <div class="course">
+        <span class="tag">中学生〜大人</span>
+        <h3>中高生・大人コース</h3>
+        <p class="who">45分のレッスン × 月3回</p>
+        <p class="price">9,000円<small>／月（例）</small></p>
+        <span class="btn" aria-disabled="true">このコースで申し込む（見本）</span>
+      </div>
+    </div>
+    <div class="sibling">
+      <span class="ic" aria-hidden="true">♫</span>
+      <div><b>きょうだいで通うと、2人目から 1,000円引き（例）</b><span>2人目のお申し込みのときに、先生がお値引きを設定します。</span></div>
+    </div>
+  </section>
 
-  <h2>お支払いのきまり</h2>
-  <div class="card"><ul>
-    <li>毎月1日に、その月の月謝をお支払いいただきます（はじめての月は、お申し込みの日にお支払い）。</li>
-    <li>お休みする月（休会）は、前の月の20日までに先生へお伝えください。その月のお支払いを止めます。</li>
-    <li>やめるときは、前の月の20日までに先生へお伝えください。翌月からお支払いが止まります。</li>
-    <li>領収書は、お支払いのたびにメールで届きます。</li>
-    <li>使えるカード：Visa・Mastercard・JCB・American Express など。</li>
-  </ul></div>
+  <section aria-labelledby="r-h">
+    <span class="eyebrow">RULES</span>
+    <h2 id="r-h">お支払いのきまり</h2>
+    <ol class="steps">
+      <li><b>毎月1日にお支払い</b><span>はじめての月は、お申し込みの日にお支払いになります。</span></li>
+      <li><b>お休みする月は止められます</b><span>前の月の20日までに先生へ。その月のお支払いを止めます。</span></li>
+      <li><b>やめるときも前の月の20日までに</b><span>翌月からお支払いが止まります。</span></li>
+      <li><b>領収書はメールで届きます</b><span>Visa・Mastercard・JCB・American Express などが使えます。</span></li>
+    </ol>
+  </section>
 
-  <h2>よくある質問</h2>
-  <div class="card"><dl>
-    <dt>カード番号は教室に知られますか？</dt><dd>いいえ。カードの情報は、お支払いの会社（Stripe）が預かり、教室には届きません。</dd>
-    <dt>月の途中から始めたら？</dt><dd>はじめての月の金額は先生とご相談ください（例：その月は回数分だけ）。</dd>
-    <dt>カードを変えたいときは？</dt><dd>お支払いのメールにあるリンクから、ご自分で変えられます。</dd>
-  </dl></div>
+  <section aria-labelledby="f-h">
+    <span class="eyebrow">Q&amp;A</span>
+    <h2 id="f-h">よくある質問</h2>
+    <div class="faq">
+      <details><summary>カード番号は教室に知られますか？</summary><p>いいえ。カードの情報はお支払いの会社（Stripe）が預かり、教室には届きません。</p></details>
+      <details><summary>月の途中から始めたら？</summary><p>はじめての月の金額は、先生とご相談ください（例：その月はレッスンの回数分だけ）。</p></details>
+      <details><summary>カードを変えたいときは？</summary><p>お支払いのメールにあるリンクから、ご自分で変えられます。</p></details>
+      <details><summary>現金で払うこともできますか？</summary><p>はい。これまでどおり現金でのお支払いもできます（例）。</p></details>
+    </div>
+  </section>
 
-  <h2>特定商取引法に基づく表記（例）</h2>
-  <table class="law"><tbody>
-    <tr><td>販売者</td><td>見本ピアノ教室（代表 〇〇 〇〇）</td></tr>
-    <tr><td>所在地・電話</td><td>ご請求があれば、すぐにお知らせします</td></tr>
-    <tr><td>連絡先</td><td>（教室のメールアドレス）</td></tr>
-    <tr><td>代金</td><td>各コースに書いた金額（税込）</td></tr>
-    <tr><td>支払い時期</td><td>毎月1日（はじめての月はお申し込みの日）</td></tr>
-    <tr><td>提供の時期</td><td>お支払いの月のレッスン</td></tr>
-    <tr><td>やめるとき</td><td>前の月の20日までのご連絡で、翌月から止まります</td></tr>
-  </tbody></table>
-</div>
+  <div class="flyer" aria-label="生徒さんに配るチラシ（見本）">
+    <div class="flyer-top">
+      <p class="lbl">お知らせ</p>
+      <h3>月謝が、カードで払えるようになりました</h3>
+      <p>見本ピアノ教室</p>
+    </div>
+    <div class="flyer-body">
+      <ul>
+        <li>月謝袋の用意も、振込もいりません</li>
+        <li>毎月1日に、カードから自動でお支払い</li>
+        <li>領収書はメールで届きます</li>
+        <li>これまでどおり、現金でもOK（例）</li>
+      </ul>
+      <div class="qr" role="img" aria-label="お申し込みページのQRコードが入る場所">ここにQRコード<br>（教室ごとに作ります）</div>
+    </div>
+    <p class="flyer-note">スマホのカメラでQRを読むと、お申し込みのページが開きます。印刷すると、このチラシだけがA4で出ます。</p>
+  </div>
+</main>
 
-<section class="flyer" aria-label="生徒さんに配るチラシ（見本）">
-  <p class="mihon" style="text-align:left">ここから下は、生徒さん・保護者の方に配る<b>チラシの見本</b>です。印刷すると、この部分だけがA4で出ます。</p>
-  <h3>月謝が、カードで払えるようになりました</h3>
-  <p class="big">見本ピアノ教室</p>
-  <ul>
-    <li>月謝袋の用意も、振込もいりません</li>
-    <li>毎月1日に、カードから自動でお支払い</li>
-    <li>領収書はメールで届きます</li>
-    <li>これまでどおり、現金でのお支払いもできます（例）</li>
-  </ul>
-  <div class="qr" role="img" aria-label="お申し込みページのQRコードが入る場所">ここにQRコード<br>（教室ごとに作ります）</div>
-  <p style="margin:0;font-size:14px">スマホのカメラでQRを読むと、お申し込みのページが開きます</p>
-</section>
-
-<p class="foot">月謝のカード払いの設定：Cablueie（見本）</p>
-</div>
+<footer class="wrap">
+  <p>月謝のカード払いの設定：Cablueie（カブリエ）</p>
+  <p>このページは、教室さま向けの見本です</p>
+</footer>
 </body>
 </html>
