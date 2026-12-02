@@ -114,7 +114,7 @@ footer a{color:var(--plum)}
 
 <header class="hero">
   <div class="wrap">
-    <span class="school"><span class="note" aria-hidden="true">♪</span>見本ピアノ教室</span>
+    <span class="school"><span class="note" aria-hidden="true" data-t="icon">♪</span><span data-t="name">見本ピアノ教室</span></span>
     <h1>月謝は、<em>カードで毎月自動</em>に。</h1>
     <p class="lead">月謝袋の用意も、振込の手間も、もういりません。登録したカードから、毎月決まった日に自動でお支払いになります。</p>
     <ul class="points">
@@ -135,17 +135,17 @@ footer a{color:var(--plum)}
     <h2 id="c-h">コースと月謝</h2>
     <div class="courses">
       <div class="course">
-        <span class="tag">年中さん〜小学生</span>
-        <h3>子どもコース</h3>
-        <p class="who">30分のレッスン × 月3回</p>
-        <p class="price">7,000円<small>／月（例）</small></p>
+        <span class="tag" data-t="c0.0">年中さん〜小学生</span>
+        <h3 data-t="c0.1">子どもコース</h3>
+        <p class="who" data-t="c0.2">30分のレッスン × 月3回</p>
+        <p class="price"><span data-t="c0.3">7,000円</span><small>／月（例）</small></p>
         <span class="btn" aria-disabled="true">このコースで申し込む（見本）</span>
       </div>
       <div class="course">
-        <span class="tag">中学生〜大人</span>
-        <h3>中高生・大人コース</h3>
-        <p class="who">45分のレッスン × 月3回</p>
-        <p class="price">9,000円<small>／月（例）</small></p>
+        <span class="tag" data-t="c1.0">中学生〜大人</span>
+        <h3 data-t="c1.1">中高生・大人コース</h3>
+        <p class="who" data-t="c1.2">45分のレッスン × 月3回</p>
+        <p class="price"><span data-t="c1.3">9,000円</span><small>／月（例）</small></p>
         <span class="btn" aria-disabled="true">このコースで申し込む（見本）</span>
       </div>
     </div>
@@ -181,7 +181,7 @@ footer a{color:var(--plum)}
     <div class="flyer-top">
       <p class="lbl">お知らせ</p>
       <h3>月謝が、カードで払えるようになりました</h3>
-      <p>見本ピアノ教室</p>
+      <p data-t="name">見本ピアノ教室</p>
     </div>
     <div class="flyer-body">
       <ul>
@@ -198,8 +198,31 @@ footer a{color:var(--plum)}
 
 <footer class="wrap">
   <p>月謝のカード払いの設定：Cablueie（カブリエ）</p>
-  <p>このページは、教室さま向けの見本です</p>
+  <p>このページは、教室さま向けの見本です。ほかの教室の見本：<a href="./">ピアノ</a>・<a href="?k=shodo">書道</a>・<a href="?k=soroban">そろばん</a>・<a href="?k=dance">ダンス</a></p>
   <p><a href="tokushoho.html">特定商取引法に基づく表記</a>　／　お問い合わせ：<a href="mailto:cablueie.123@gmail.com">cablueie.123@gmail.com</a></p>
 </footer>
+<script>
+/* 教室の種類ごとのテンプレート（2026-12-02 社長「いくつかテンプレート用意しといて、その教室にあったものをだせばいい」）。?k=shodo のように付けて案内する */
+(function(){
+  var T = {
+    piano:{name:'見本ピアノ教室', icon:'♪', keys:true, c:[['年中さん〜小学生','子どもコース','30分のレッスン × 月3回','7,000円'],['中学生〜大人','中高生・大人コース','45分のレッスン × 月3回','9,000円']]},
+    shodo:{name:'見本書道教室', icon:'筆', c:[['小学生','子ども書道','60分のおけいこ × 月3回','5,000円'],['中学生〜大人','大人の書道・ペン字','90分のおけいこ × 月2回','6,000円']], col:['#2F6B5A','#1E4A3E','#E7F3EE','#E6F3EC','#FBF0E2']},
+    soroban:{name:'見本そろばん教室', icon:'＋', c:[['年長さん〜小学生','そろばんコース','60分 × 週2回','6,000円'],['小学生〜中学生','暗算コース','60分 × 週1回','4,000円']], col:['#1C6E8C','#124A5E','#E4F2F8','#E2F1F8','#FFF0DD']},
+    dance:{name:'見本ダンス教室', icon:'★', c:[['年中さん〜小学生','キッズダンス','50分のレッスン × 月4回','6,000円'],['中学生〜大人','ジャズ・ヒップホップ','60分のレッスン × 月4回','8,000円']], col:['#B0306E','#7E1F4E','#FCE9F2','#FFE5F0','#FFF0DE']}
+  };
+  var k = new URLSearchParams(location.search).get('k'), t = T[k] || T.piano;
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    var p = el.getAttribute('data-t'), v = p === 'name' ? t.name : p === 'icon' ? t.icon : (function(m){ return m ? t.c[+m[1]][+m[2]] : null; })(p.match(/^c([01])\.([0-3])$/));
+    if (v != null) el.textContent = v;
+  });
+  document.title = '月謝のお支払い（見本）｜' + t.name;
+  if (!t.keys) { var kb = document.querySelector('.keys'); if (kb) kb.style.display = 'none'; }
+  // 明るい画面のときだけ、教室ごとの色にする（暗い画面は共通の色のまま）
+  if (t.col && !matchMedia('(prefers-color-scheme: dark)').matches) {
+    var r = document.documentElement.style;
+    r.setProperty('--plum', t.col[0]); r.setProperty('--plum-deep', t.col[1]); r.setProperty('--plum-soft', t.col[2]); r.setProperty('--hero-a', t.col[3]); r.setProperty('--hero-b', t.col[4]);
+  }
+})();
+</script>
 </body>
 </html>
