@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月謝のお支払い（見本）｜見本ピアノ教室</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#FBF8F3;--card:#FFFFFF;--ink:#2B2620;--ink2:#6B6157;--line:#E6DED3;--accent:#B5562F;--accent-ink:#FFFFFF;--soft:#F3ECE2}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1A17;--card:#27231F;--ink:#F1EBE3;--ink2:#B9AFA4;--line:#3B352F;--accent:#E08A62;--accent-ink:#1D1A17;--soft:#302A25}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;line-height:1.7}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+.mihon{background:var(--soft);border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink2);margin-bottom:18px}
+h1{font-size:24px;line-height:1.4;margin:6px 0 6px}
+h2{font-size:18px;margin:28px 0 10px}
+.lead{color:var(--ink2);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
+.course{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.course b{font-size:16.5px}
+.price{font-size:20px;font-weight:700;white-space:nowrap}
+.price small{font-size:13px;font-weight:400;color:var(--ink2)}
+.course p{margin:4px 0 0;font-size:14px;color:var(--ink2);flex-basis:100%}
+.btn{display:block;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:not-allowed;opacity:.92}
+ul{padding-left:1.2em;margin:6px 0}
+li{margin:4px 0}
+dl{margin:0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 0;color:var(--ink2)}
+.law{font-size:13px;color:var(--ink2)}
+.law td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+.law td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+/* チラシ（A4で印刷） */
+.flyer{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:22px 18px;margin-top:36px;text-align:center}
+.flyer h3{font-size:22px;margin:0 0 6px}
+.flyer .big{font-size:17px;margin:0 0 14px}
+.flyer ul{text-align:left;display:inline-block;margin:0 0 16px}
+.qr{width:150px;height:150px;margin:0 auto 8px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink2)}
+.foot{margin-top:28px;font-size:12.5px;color:var(--ink2);text-align:center}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--ink2:#333;--line:#999;--accent:#000;--soft:#fff}
+  .page{display:none}
+  .flyer{border-width:3px;margin:0;page-break-inside:avoid}
+  .flyer h3{font-size:30px}.flyer .big{font-size:20px}.qr{width:220px;height:220px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="page">
+  <p class="mihon">これは<b>見本</b>です。教室の名前・金額・決まりはすべて例で、ボタンを押してもお支払いはできません。実際は、教室ごとに先生のStripeで作ります。</p>
+
+  <p style="margin:0;font-size:14px;color:var(--ink2)">見本ピアノ教室</p>
+  <h1>月謝は、カードで毎月自動のお支払いに</h1>
+  <p class="lead">月謝袋や振込の手間がなくなります。毎月決まった日に、登録したカードから自動でお支払いになります。</p>
+
+  <h2>コースと月謝</h2>
+  <div class="card"><div class="course"><b>子どもコース（30分×月3回）</b><span class="price">7,000円<small>／月（例）</small></span>
+    <p>年中さん〜小学生</p></div>
+    <button class="btn" type="button" disabled aria-disabled="true">カードで毎月払う（見本）</button></div>
+  <div class="card"><div class="course"><b>中高生・大人コース（45分×月3回）</b><span class="price">9,000円<small>／月（例）</small></span>
+    <p>中学生〜大人</p></div>
+    <button class="btn" type="button" disabled aria-disabled="true">カードで毎月払う（見本）</button></div>
+  <div class="card"><div class="course"><b>きょうだいで通う場合</b><span class="price">2人目から 1,000円引き<small>（例）</small></span>
+    <p>2人目のお申し込みのときに、先生がお値引きを設定します。</p></div></div>
+
+  <h2>お支払いのきまり</h2>
+  <div class="card"><ul>
+    <li>毎月1日に、その月の月謝をお支払いいただきます（はじめての月は、お申し込みの日にお支払い）。</li>
+    <li>お休みする月（休会）は、前の月の20日までに先生へお伝えください。その月のお支払いを止めます。</li>
+    <li>やめるときは、前の月の20日までに先生へお伝えください。翌月からお支払いが止まります。</li>
+    <li>領収書は、お支払いのたびにメールで届きます。</li>
+    <li>使えるカード：Visa・Mastercard・JCB・American Express など。</li>
+  </ul></div>
+
+  <h2>よくある質問</h2>
+  <div class="card"><dl>
+    <dt>カード番号は教室に知られますか？</dt><dd>いいえ。カードの情報は、お支払いの会社（Stripe）が預かり、教室には届きません。</dd>
+    <dt>月の途中から始めたら？</dt><dd>はじめての月の金額は先生とご相談ください（例：その月は回数分だけ）。</dd>
+    <dt>カードを変えたいときは？</dt><dd>お支払いのメールにあるリンクから、ご自分で変えられます。</dd>
+  </dl></div>
+
+  <h2>特定商取引法に基づく表記（例）</h2>
+  <table class="law"><tbody>
+    <tr><td>販売者</td><td>見本ピアノ教室（代表 〇〇 〇〇）</td></tr>
+    <tr><td>所在地・電話</td><td>ご請求があれば、すぐにお知らせします</td></tr>
+    <tr><td>連絡先</td><td>（教室のメールアドレス）</td></tr>
+    <tr><td>代金</td><td>各コースに書いた金額（税込）</td></tr>
+    <tr><td>支払い時期</td><td>毎月1日（はじめての月はお申し込みの日）</td></tr>
+    <tr><td>提供の時期</td><td>お支払いの月のレッスン</td></tr>
+    <tr><td>やめるとき</td><td>前の月の20日までのご連絡で、翌月から止まります</td></tr>
+  </tbody></table>
+</div>
+
+<section class="flyer" aria-label="生徒さんに配るチラシ（見本）">
+  <p class="mihon" style="text-align:left">ここから下は、生徒さん・保護者の方に配る<b>チラシの見本</b>です。印刷すると、この部分だけがA4で出ます。</p>
+  <h3>月謝が、カードで払えるようになりました</h3>
+  <p class="big">見本ピアノ教室</p>
+  <ul>
+    <li>月謝袋の用意も、振込もいりません</li>
+    <li>毎月1日に、カードから自動でお支払い</li>
+    <li>領収書はメールで届きます</li>
+    <li>これまでどおり、現金でのお支払いもできます（例）</li>
+  </ul>
+  <div class="qr" role="img" aria-label="お申し込みページのQRコードが入る場所">ここにQRコード<br>（教室ごとに作ります）</div>
+  <p style="margin:0;font-size:14px">スマホのカメラでQRを読むと、お申し込みのページが開きます</p>
+</section>
+
+<p class="foot">月謝のカード払いの設定：Cablueie（見本）</p>
+</div>
+</body>
+</html>
